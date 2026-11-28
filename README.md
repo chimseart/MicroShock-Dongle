@@ -1,7 +1,7 @@
 # MicroShock Dongle
 
-MicroShock's Bluetooth dongle window as a small program of its own. It doesn't change MicroShock or its plug-ins.
-
+MicroShock Dongle is part of a small plugin of MicroShock (mapper).
+<img width="1442" height="843" alt="Screenshot 2026-11-28 214303" src="https://github.com/user-attachments/assets/023a29a4-7fd1-41a1-827d-0576ab513713" />
 What it does, the same way MicroShock's dongle window does:
 - **Bluetooth adapters**: Use as dongle switches a USB Bluetooth adapter to WinUSB (one administrator prompt); Remove gives
   the chosen dongle back to Windows' Bluetooth. The PC's own Bluetooth needs a second click.
