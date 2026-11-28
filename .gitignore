@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 virtual-test.log
 MicroShockDongle.ini
+build-release/
+dist/

@@ -41,6 +41,8 @@ if(EXISTS "${JSM_DONGLE_STACK_DIR}/src/hci.c")
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:MicroShockDongle>/plugins/JoyShockMapper-dongle"
         COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:JoyShockMapper-dongle>" "$<TARGET_FILE_DIR:MicroShockDongle>/plugins/JoyShockMapper-dongle/JoyShockMapper-dongle.exe"
         COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:JoyShockMapper-dongle-driver>" "$<TARGET_FILE_DIR:MicroShockDongle>/plugins/JoyShockMapper-dongle/JoyShockMapper-dongle-driver.exe"
+        # Intel's Bluetooth firmware and its licence: the helper looks in firmware\intel next to itself
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${JSM_DONGLE_STACK_DIR}/firmware/intel" "$<TARGET_FILE_DIR:MicroShockDongle>/plugins/JoyShockMapper-dongle/firmware/intel"
     )
 else()
     message(WARNING "JoyShockMapper-dongle-stack isn't at ${JSM_DONGLE_STACK_DIR}: the helper won't be built")
