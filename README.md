@@ -21,6 +21,34 @@ MicroShock's Bluetooth dongle manager as a small program of its own: run a USB B
 - [usbip-win2](https://github.com/vadimgrn/usbip-win2/releases) for the virtual controllers
 - The Microsoft Visual C++ Redistributable (x64), which most PCs already have
 
+## Dongles
+
+The helper runs an adapter only when it knows its USB ID. The app shows each adapter's USB ID under **Bluetooth adapters**, so you can check one before buying it.
+
+**Tested**
+
+| Adapter | Chip | USB ID | Notes |
+|---|---|---|---|
+| TP-Link UB600 | Realtek RTL8761B | 37AD:0600, 37AD:0601 | Classic and LE; firmware taken from its Windows driver |
+| Mercusys MA550H | Realtek RTL8761B | 2C4E:0115 | Classic and LE; firmware taken from its Windows driver |
+| UGREEN BT6.0 | Barrot | 33FA:0012, 33FA:0013 | Classic and LE; no firmware needed |
+| CSR8510 adapter ("CSR 4.0") | CSR8510 | 0A12:0001 | Classic only: no Joy-Con 2 or Pro Controller 2 |
+
+**Should work (same chip and USB ID, not tested)**
+
+| Adapter | Chip | USB ID | Notes |
+|---|---|---|---|
+| TP-Link Bluetooth 5.4 adapters | Realtek RTL8761B | 2357:0604 | Needs Realtek's Windows driver installed once, for its firmware |
+| Realtek Bluetooth 5.4 adapters (many brands) | Realtek RTL8761B | 0BDA:876F, 0BDA:A728, 3707:876F | The same |
+| Other CSR8510 clones | CSR8510 | 0A12:0001 | Classic only. Some clones are poor copies: if one won't start, try another |
+| Other Barrot BT6.0 adapters | Barrot | 33FA:0012, 33FA:0013 | |
+| Intel BlazarI (built in, e.g. MSI Claw) | Intel | 8087:0037 | Experimental; uses the Intel firmware in `plugins\JoyShockMapper-dongle\firmware\intel` |
+
+**Not yet**
+
+- RTL8761B adapters with other USB IDs (0BDA:8771 is common): the chip is supported, the ID isn't listed yet.
+- Other Realtek chips (RTL8851, RTL8852 and the like), Broadcom, MediaTek, and other Intel chips.
+
 ## Install
 Unzip `MicroShock-Dongle` anywhere and run `MicroShockDongle.exe`. A dongle runs in one program at a time: stop it in MicroShock first (or close MicroShock).
 
