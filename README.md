@@ -25,12 +25,14 @@ MicroShock's Bluetooth dongle manager as a small program of its own: run a USB B
 
 The helper runs an adapter only when it knows its USB ID. The app shows each adapter's USB ID under **Bluetooth adapters**, so you can check one before buying it.
 
+On a Realtek RTL8761B dongle a DualSense or DualSense Edge reaches up to 800 reports a second (800 Hz).
+
 **Tested**
 
 | Adapter | Chip | USB ID | Notes |
 |---|---|---|---|
-| TP-Link UB600 | Realtek RTL8761B | 37AD:0600, 37AD:0601 | Classic and LE; firmware taken from its Windows driver |
-| Mercusys MA550H | Realtek RTL8761B | 2C4E:0115 | Classic and LE; firmware taken from its Windows driver |
+| TP-Link UB600 | Realtek RTL8761B | 37AD:0600, 37AD:0601 | Classic and LE; DualSense / Edge up to 800 Hz; firmware taken from its Windows driver |
+| Mercusys MA550H | Realtek RTL8761B | 2C4E:0115 | Classic and LE; DualSense / Edge up to 800 Hz; firmware taken from its Windows driver |
 | UGREEN BT6.0 | Barrot | 33FA:0012, 33FA:0013 | Classic and LE; no firmware needed |
 | CSR8510 adapter ("CSR 4.0") | CSR8510 | 0A12:0001 | Classic only: no Joy-Con 2 or Pro Controller 2 |
 
