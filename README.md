@@ -2,6 +2,7 @@
 
 MicroShock Dongle is part of a small plugin of MicroShock (mapper).
 <img width="1442" height="843" alt="Screenshot 2026-11-28 214303" src="https://github.com/user-attachments/assets/023a29a4-7fd1-41a1-827d-0576ab513713" />
+
 MicroShock's Bluetooth dongle manager as a small program of its own: run a USB Bluetooth adapter as a controller dongle without MicroShock.
 
 ## What it does

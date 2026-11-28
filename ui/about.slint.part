@@ -53,7 +53,7 @@
                         font-weight: 700;
                     }
                     Text {
-                        text: "Runs USB Bluetooth adapters as controller dongles, apart from MicroShock and with the same dongle helper.\n\n- Use as dongle puts an adapter on WinUSB (one administrator prompt, no Zadig needed); Remove gives it back to Windows' Bluetooth.\n- Start a dongle, Find controllers, then pair: DualSense and Edge, Joy-Con and Pro Controller, Joy-Con 2 and Pro Controller 2, Agyro and Akymro.\n- Show controllers to Windows and games (Settings) makes each one a USB controller of its own kind, so Steam and games read it. A Joy-Con 2 shows as a Joy-Con.\n- Agyro and Akymro work as a mouse and keyboard by themselves.\n\nHover a ? for more.";
+                        text: "Runs USB Bluetooth adapters as controller dongles, apart from MicroShock and with the same dongle helper.\n\n- Use as dongle puts an adapter on WinUSB (one administrator prompt, no Zadig needed); Remove gives it back to Windows' Bluetooth.\n- Start a dongle, Find controllers, then pair: DualSense and Edge, Joy-Con and Pro Controller, Joy-Con 2 and Pro Controller 2.\n- Show controllers to Windows and games (Settings) makes each one a USB controller of its own kind, so Steam and games read it. A Joy-Con 2 shows as a Joy-Con.\n\nHover a ? for more.";
                         wrap: word-wrap;
                         font-size: Theme.text-scale * 12px;
                         color: Theme.text.transparentize(0.1);

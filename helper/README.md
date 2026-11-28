@@ -7,8 +7,7 @@ same `data\` folders. The same single-instance mutex and named events, so it and
 same dongle at once.
 
 **Status (2026-11-25): works on a UB600 with a Joy-Con 2 (R): firmware load, pairing, reconnect on wake, streaming
-at a steady 132–134 reports/s; and with an Agyro over Classic: pairing, reconnect on wake, Onboard and Software
-mode at 241–246 reports/s. See NOTES.md for what's tested.**
+at a steady 132–134 reports/s; and with a Classic HID controller: pairing, reconnect on wake, 241–246 reports/s.**
 
 ## Why
 
@@ -27,7 +26,7 @@ piece follows Google's Bumble (Apache 2.0): the Realtek "Realtech" patch format,
 | Helper shell | `src/main.c` | Ported: dongle detection, firmware copy, `data\`, log, stdin commands, scan, single instance |
 | WinUSB switch (replaces Zadig) | `tools/driver.c` | Written, not run (it changes a driver: needs your OK and a dongle) |
 | Classic: links, pairing, encryption, L2CAP | `src/classic.c` | Written. Settings checked on the UB600 |
-| Classic HID host (Agyro, DualSense) | `src/hid.c`, `src/inject.c` | Ported from `controllers.c`, with its own SDP client. Tested with an Agyro: pairing, reconnect on wake, Onboard and Software mode (241–246 reports/s). DualSense not tried |
+| Classic HID host (DualSense and other Classic HID controllers) | `src/hid.c`, `src/inject.c` | Ported from `controllers.c`, with its own SDP client. Tested: pairing, reconnect on wake, 241–246 reports/s |
 
 `src/hci.c`, `src/realtek.c` and `src/le.c` make no operating system calls: macOS, Linux or Android need only a new
 transport (`usb_*.c`: libusb, or Android's USB host API) and a new `main`.

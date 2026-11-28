@@ -1,8 +1,8 @@
 // MicroShock's dongle plug-in (DonglePlugin.cpp, compiled here unchanged from MicroShock's source) hands each
-// controller it connects to MicroShock: Agyro's settings link, Joy-Cons and DualSenses as gamepads, Switch 2 controllers.
+// controller it connects to MicroShock: a mouse-and-keyboard controller's settings link, Joy-Cons and DualSenses as gamepads, Switch 2 controllers.
 // Here DualSenses, Joy-Cons and Pro Controllers, the first Switch's and Switch 2's, become virtual USB controllers
 // (VirtualPads.cpp). The rest do nothing:
-// an Agyro or Akymro still works as a mouse and keyboard, the helper itself typing what it sends.
+// a mouse-and-keyboard controller still works as one, the helper itself typing what it sends.
 #include "DongleJoycon.h"
 #include "DongleJoycon2.h"
 #include "OnboardLink.h"

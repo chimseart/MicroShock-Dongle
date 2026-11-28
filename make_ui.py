@@ -11,7 +11,16 @@ import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'JoyShockMapper-akymro4', 'JoyShockMapper')
+def find_microshock():
+    """MicroShock's JoyShockMapper folder: the newest one in a folder next to this one"""
+    import glob
+    found = glob.glob(os.path.join(HERE, '..', '*', 'JoyShockMapper', 'ui', 'mapper.slint'))
+    if not found:
+        raise SystemExit("give the path of MicroShock's JoyShockMapper folder")
+    return os.path.dirname(os.path.dirname(max(found, key=os.path.getmtime)))
+
+
+SRC = sys.argv[1] if len(sys.argv) > 1 else find_microshock()
 MAPPER = os.path.join(SRC, 'ui', 'mapper.slint')
 OUT = os.path.join(HERE, 'ui', 'dongle.slint')
 
@@ -64,6 +73,7 @@ text = text.replace('border-radius: Theme.radius;\n            drop-shadow-blur:
 # Words that are about MicroShock's plug-in
 text = text.replace('clicked => { root.dongle-open = false; }', 'clicked => { root.close(); }')
 text = text.replace('"Start the dongles with MicroShock"', '"Start the dongles with this program"')
+text = text.replace('Agyro, DualSense, DualSense Edge and Switch 2 controllers', 'DualSense, DualSense Edge and Switch 2 controllers')
 # The PC's own Bluetooth isn't here: the dropdown is the dongles only, so index 0 is a dongle
 text = text.replace('root.dongle-found || root.dongle-adapter-index == 0', 'root.dongle-found')
 text = text.replace('(root.dongle-adapter-index == 0 ? "Turn off" : "Stop")', '"Stop"')

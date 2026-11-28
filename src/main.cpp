@@ -1,8 +1,7 @@
 // MicroShock Dongle: MicroShock's dongle window on its own. It sets USB Bluetooth adapters up as dongles (and gives
 // them back), starts and stops their helpers, and finds, pairs, connects and forgets controllers on them, with the
 // same helper and the same code as MicroShock's plug-in (DonglePlugin.cpp, compiled from MicroShock's source).
-// It doesn't read controllers: an Agyro or Akymro works as a mouse and keyboard (the helper types for it); others
-// need MicroShock. Settings are kept in MicroShockDongle.ini next to the exe; the helper keeps its pairings in
+// Controllers on the dongles are shown to Windows and games as virtual USB controllers (VirtualPads.cpp). Settings are kept in MicroShockDongle.ini next to the exe; the helper keeps its pairings in
 // plugins\JoyShockMapper-dongle\data, its own, apart from MicroShock's.
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -265,7 +264,9 @@ void UpdateDongle()
 			{
 				const bool typesItself = classic->kind == "Agyro" || classic->kind == "Akymro";
 				detail += "Connected via " + label +
-				          (typesItself ? ": works as a mouse and keyboard." : !classic->kind.empty() ? ": " + classic->kind + ". Its buttons and motion need MicroShock." : string("."));
+				          (typesItself ? string(": works as a mouse and keyboard.")
+				                       : (!classic->kind.empty() ? ": " + classic->kind : string()) +
+				                           (VirtualPads::Enabled() ? ", shown to Windows and games." : ". Show controllers to Windows and games is off (Settings)."));
 			}
 			else if (device.connecting)
 				detail += paired ? "Connecting via " + label + ": turn it on." : "Pairing with " + label + ": keep it in pairing mode.";
