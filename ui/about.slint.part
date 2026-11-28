@@ -1,0 +1,176 @@
+    if root.about-open: Rectangle {
+        background: #00000060;
+        TouchArea { clicked => { root.about-open = false; } }
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: min(480px, root.width - 32px);
+            // One height for every tab, so the tabs stay put
+            height: min(560px, root.height - 32px);
+            background: Theme.dialog-bg;
+            border-radius: Theme.radius;
+            drop-shadow-blur: 24px;
+            drop-shadow-color: Theme.shadow;
+            clip: true;
+            TouchArea { }
+            about-layout := VerticalLayout {
+                padding: 18px;
+                spacing: 10px;
+                Text {
+                    text: "About";
+                    font-size: Theme.text-scale * 18px;
+                    font-weight: 700;
+                }
+                // The tabs
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    for name[i] in ["About", "Credits", "Info", "License"]: Rectangle {
+                        width: tab-text.preferred-width + 20px;
+                        height: tab-text.preferred-height + 10px;
+                        border-radius: Theme.radius;
+                        background: root.about-tab == i ? Theme.accent : (tab-touch.has-hover ? Theme.text.transparentize(0.9) : transparent);
+                        tab-text := Text {
+                            text: name;
+                            font-size: Theme.text-scale * 13px;
+                            font-weight: root.about-tab == i ? 700 : 400;
+                            color: root.about-tab == i ? Theme.accent-fg : Theme.text;
+                        }
+                        tab-touch := TouchArea {
+                            mouse-cursor: MouseCursor.pointer;
+                            clicked => { root.about-tab = i; }
+                        }
+                    }
+                }
+                Rectangle { height: 1px; background: Theme.text.transparentize(0.85); }
+
+                // About: what it does
+                if root.about-tab == 0: VerticalLayout {
+                    spacing: 8px;
+                    Text {
+                        text: "MicroShock Dongle " + root.version;
+                        font-size: Theme.text-scale * 14px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: "Runs USB Bluetooth adapters as controller dongles, apart from MicroShock and with the same dongle helper.\n\n- Use as dongle puts an adapter on WinUSB (one administrator prompt, no Zadig needed); Remove gives it back to Windows' Bluetooth.\n- Start a dongle, Find controllers, then pair: DualSense and Edge, Joy-Con and Pro Controller, Joy-Con 2 and Pro Controller 2, Agyro and Akymro.\n- Show controllers to Windows and games (Settings) makes each one a USB controller of its own kind, so Steam and games read it. A Joy-Con 2 shows as a Joy-Con.\n- Agyro and Akymro work as a mouse and keyboard by themselves.\n\nHover a ? for more.";
+                        wrap: word-wrap;
+                        font-size: Theme.text-scale * 12px;
+                        color: Theme.text.transparentize(0.1);
+                    }
+                }
+
+                // Credits
+                if root.about-tab == 1: VerticalLayout {
+                    spacing: 8px;
+                    GridLayout {
+                        spacing-horizontal: 14px;
+                        spacing-vertical: 8px;
+                        Row {
+                            Text { text: "Design"; font-size: Theme.text-scale * 12px; color: Theme.text.transparentize(0.35); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: start;
+                                Text { text: "Chimse"; font-size: Theme.text-scale * 12px; font-weight: 700; }
+                                CreditLink { text: "GitHub"; url: "https://github.com/chimseart"; open(u) => { root.open-url(u); } }
+                                CreditLink { text: "Ko-fi"; url: "https://ko-fi.com/chimse"; open(u) => { root.open-url(u); } }
+                            }
+                        }
+                        Row {
+                            Text { text: "Code"; font-size: Theme.text-scale * 12px; color: Theme.text.transparentize(0.35); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: start;
+                                Text { text: "Claude"; font-size: Theme.text-scale * 12px; font-weight: 700; }
+                                CreditLink { text: "claude.com/claude-code"; url: "https://claude.com/claude-code"; open(u) => { root.open-url(u); } }
+                            }
+                        }
+                        Row {
+                            Text { text: "Built on"; font-size: Theme.text-scale * 12px; color: Theme.text.transparentize(0.35); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: start;
+                                CreditLink { text: "Slint UI"; url: "https://slint.dev"; open(u) => { root.open-url(u); } }
+                                CreditLink { text: "SDL"; url: "https://libsdl.org"; open(u) => { root.open-url(u); } }
+                            }
+                        }
+                        Row {
+                            Text { text: "Thanks to"; font-size: Theme.text-scale * 12px; color: Theme.text.transparentize(0.35); }
+                            HorizontalLayout {
+                                spacing: 12px;
+                                alignment: start;
+                                CreditLink { text: "usbip-win2"; url: "https://github.com/vadimgrn/usbip-win2"; open(u) => { root.open-url(u); } }
+                                CreditLink { text: "Zadig"; url: "https://zadig.akeo.ie"; open(u) => { root.open-url(u); } }
+                            }
+                        }
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        Text { text: "Like it? Support Chimse at"; font-size: Theme.text-scale * 12px; }
+                        CreditLink { text: "ko-fi.com/chimse"; url: "https://ko-fi.com/chimse"; open(u) => { root.open-url(u); } }
+                    }
+                    HorizontalLayout {
+                        alignment: center;
+                        AboutSlint {
+                            width: 200px;
+                            height: 112px;
+                        }
+                    }
+                }
+
+                // Info: this copy and what it runs with
+                if root.about-tab == 2: GridLayout {
+                    spacing-horizontal: 14px;
+                    spacing-vertical: 6px;
+                    for row[r] in root.about-info: Row {
+                        Text {
+                            text: row.label;
+                            font-size: Theme.text-scale * 12px;
+                            color: Theme.text.transparentize(0.35);
+                            vertical-alignment: top;
+                        }
+                        Text {
+                            text: row.value;
+                            font-size: Theme.text-scale * 12px;
+                            wrap: word-wrap;
+                            horizontal-stretch: 1;
+                        }
+                    }
+                }
+
+                // License
+                if root.about-tab == 3: ScrollView {
+                    vertical-stretch: 1;
+                    VerticalLayout {
+                        spacing: 8px;
+                        padding-right: 12px;
+                        Text {
+                            text: "MIT License\n\nCopyright 2026 Chimse.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.";
+                            wrap: word-wrap;
+                            font-size: Theme.text-scale * 11px;
+                        }
+                        Text {
+                            text: "Also in it, under their own licences";
+                            font-size: Theme.text-scale * 12px;
+                            font-weight: 700;
+                        }
+                        Text {
+                            text: "- Slint UI: Slint Royalty-free Desktop, Mobile, and Web Applications License (the Slint badge in Credits is its attribution).\n- Geist Mono font: SIL Open Font License 1.1 (GeistMono-OFL.txt next to the program).\n- usbip-win2 (GPL-3.0) isn't part of it: it's installed on its own, and only its usbip.exe is run.\n- Report layouts follow SDL's open-source controller drivers (zlib License); no SDL code is in it.";
+                            wrap: word-wrap;
+                            font-size: Theme.text-scale * 11px;
+                        }
+                    }
+                }
+
+                if root.about-tab != 3: Rectangle { vertical-stretch: 1; }
+                HorizontalLayout {
+                    alignment: end;
+                    Button {
+                        text: "Close";
+                        clicked => { root.about-open = false; }
+                    }
+                }
+            }
+        }
+    }
